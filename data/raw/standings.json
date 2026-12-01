@@ -89,12 +89,22 @@
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 2,
+      "event_total": 1,
       "last_rank": 8,
       "player_name": "Christopher Loadman",
       "rank": 8,
       "rank_sort": 8,
-      "total": 707
+      "total": 706
+    },
+    {
+      "entry": 8562038,
+      "entry_name": "Frank The Tank",
+      "event_total": 9,
+      "last_rank": 12,
+      "player_name": "Jonny Harbord",
+      "rank": 9,
+      "rank_sort": 9,
+      "total": 700
     },
     {
       "entry": 168599,
@@ -102,8 +112,8 @@
       "event_total": 0,
       "last_rank": 9,
       "player_name": "Matthew Taberham",
-      "rank": 9,
-      "rank_sort": 9,
+      "rank": 10,
+      "rank_sort": 10,
       "total": 700
     },
     {
@@ -113,8 +123,8 @@
       "event_total": 0,
       "last_rank": 10,
       "player_name": "David Glanville",
-      "rank": 10,
-      "rank_sort": 10,
+      "rank": 11,
+      "rank_sort": 11,
       "total": 698
     },
     {
@@ -123,19 +133,9 @@
       "event_total": 0,
       "last_rank": 11,
       "player_name": "Matthew Kemp",
-      "rank": 11,
-      "rank_sort": 11,
-      "total": 698
-    },
-    {
-      "entry": 8562038,
-      "entry_name": "Frank The Tank",
-      "event_total": 5,
-      "last_rank": 12,
-      "player_name": "Jonny Harbord",
       "rank": 12,
       "rank_sort": 12,
-      "total": 696
+      "total": 698
     },
     {
       "entry": 5408113,
