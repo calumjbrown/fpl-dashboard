@@ -409,6 +409,26 @@ details[open] summary.toggle::after { transform: translateY(-30%) rotate(-135deg
 
 .empty { padding: 8px 0; font-size: .85rem; color: var(--muted); }
 
+/* Gameweek transfers: each manager's row with their transfers listed
+   underneath, lined up with the manager column (no expanding) */
+.tx .row > * { padding-bottom: 4px; }
+.tx-moves {
+  margin: 0;
+  padding: 0 var(--pad) 10px calc(var(--pad) + var(--rank-w) + var(--gap));
+  list-style: none;
+  font-size: .85rem;
+}
+.tx-moves li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  color: var(--muted);
+}
+.tx-moves .num { color: var(--text); white-space: nowrap; }
+.tx-swap b { font-weight: 600; color: var(--text); }
+.tx-swap i { font-style: normal; margin: 0 6px; }
+
 /* Gameweek lineups --------------------------------------------------------- */
 
 /* Each player is a row that expands to his points breakdown */

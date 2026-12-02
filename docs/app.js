@@ -581,41 +581,47 @@ function gwTransfers(provisional) {
     return { s, moves, counted, hits, net };
   });
 
-  // Managers who moved first (counted weeks by net, then chip weeks), then the rest
-  const order = (t) => (t.moves.length ? (t.counted ? 0 : 1) : 2);
-  teams.sort((a, b) => order(a) - order(b) || b.net - a.net ||
-                       managers.get(a.s.entry).localeCompare(managers.get(b.s.entry)));
-  const total = teams.reduce((n, t) => n + t.moves.length, 0);
-  const ranked = teams.filter((t) => order(t) === 0);
+  // Only managers who made transfers: counted weeks ranked by net, then
+  // Wildcard / Free Hit weeks (unranked)
+  const movers = teams.filter((t) => t.moves.length);
+  movers.sort((a, b) => b.counted - a.counted || b.net - a.net ||
+                        managers.get(a.s.entry).localeCompare(managers.get(b.s.entry)));
+  const total = movers.reduce((n, t) => n + t.moves.length, 0);
+  const ranked = movers.filter((t) => t.counted);
   const ranks = tiedRanks(ranked, (t) => t.net);
 
-  const rows = teams.map((t) => {
+  if (!movers.length) return `<p class="empty">No transfers made for this gameweek.</p>`;
+
+  // Each manager: a row (rank, name, hits, net), with every transfer listed
+  // underneath it - always visible, no tapping
+  const rows = movers.map((t) => {
     const i = ranked.indexOf(t);
     const chip = t.counted ? "" : ` <span class="tag">${chipName(t.s.chip)}</span>`;
-    const head = `<span class="rank">${i < 0 ? "" : ranks[i]}</span>
-        <span class="who"><b>${esc(managers.get(t.s.entry))}</b>${chip}</span>
-        <span class="num">${t.moves.length || "–"}</span>
-        <span class="num strong">${!t.moves.length && !t.hits ? "–" : t.counted ? tone(t.net) : "n/a"}</span>`;
-    if (!t.moves.length) return `<div class="row toggle">${head}</div>`;
-
-    const lines = t.moves.map((m) => line(
-      `${esc(m.player_in)} ${m.inPts} for ${esc(m.player_out)} ${m.outPts}`, tone(m.gain)));
-    if (t.hits) lines.push(line("Hit", hit(t.hits)));
-    return `<details data-key="t${t.s.entry}">
-        <summary class="row toggle">${head}</summary>
-        <div class="detail lineup">${block(`${t.moves.length} transfer${t.moves.length > 1 ? "s" : ""}`, "", lines)}</div>
-      </details>`;
+    const moves = t.moves.map((m) => `<li>
+        <span class="tx-swap"><b>${esc(m.player_in)}</b> ${m.inPts}<i>for</i>${esc(m.player_out)} ${m.outPts}</span>
+        <span class="num">${t.counted ? tone(m.gain) : ""}</span>
+      </li>`).join("");
+    return `<div class="tx">
+        <div class="row">
+          <span class="rank">${i < 0 ? "" : ranks[i]}</span>
+          <span class="who"><b>${esc(managers.get(t.s.entry))}${chip}</b></span>
+          <span class="num">${hit(t.hits)}</span>
+          <span class="num strong">${t.counted ? tone(t.net) : "–"}</span>
+        </div>
+        <ul class="tx-moves">${moves}</ul>
+      </div>`;
   });
 
   return `<div class="list" style="--n:2">
-      <div class="row head toggle">
-        <span>#</span><span>Manager</span><span class="num">Moves</span><span class="num">Net</span>
+      <div class="row head">
+        <span>#</span><span>Manager</span><span class="num">Hits</span><span class="num">Net</span>
       </div>
       ${rows.join("")}
     </div>
-    <p class="note">${total} transfer${total === 1 ? "" : "s"} made for this gameweek. Net is
-      the points of players brought in minus players sold, minus hits; Wildcard and
-      Free Hit weeks are shown but don't count. Tap a manager to see their moves.${provisional}</p>`;
+    <p class="note">${total} transfer${total === 1 ? "" : "s"} made for this gameweek by
+      ${movers.length} manager${movers.length === 1 ? "" : "s"}. Each line is the player
+      brought in and his points, then the player sold and his. Net is the points gained
+      minus hits; Wildcard and Free Hit weeks are listed but don't count.${provisional}</p>`;
 }
 
 // Names for FPL's points categories, in FPL's order (used to sort too)

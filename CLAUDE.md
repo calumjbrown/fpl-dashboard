@@ -129,7 +129,9 @@ with `?t=<now>`. `index.html` itself can still be up to 10 min old.
    `GW_VIEWS` / `GW_RENDER`).
    **Transfers** (`gwTransfers()`): every transfer for the current GW from
    `transfer_detail`, grouped by manager, ranked by net (in − out − hits);
-   Wildcard/Free Hit managers tagged and unranked, non-movers listed last.
+   Wildcard/Free Hit managers tagged and unranked, non-movers left out.
+   Not expandable: each manager's row (Hits, Net) has its transfers always
+   listed underneath (`.tx` / `.tx-moves` in style.css).
    In/out points are live: `mergeLive` stores every player's points in
    `data.gw_live_points` (sold players may be in no lineup) plus
    provisional bonus; `transfer_detail` carries `element_in`/`element_out`
