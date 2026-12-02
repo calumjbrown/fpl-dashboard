@@ -344,6 +344,8 @@ function mergeLive(scores, fixtures) {
     const e = byId.get(p.element);
     if (e) { p.minutes = e.stats.minutes; p.points = e.stats.total_points; }
   }
+  // Every player's live points (players transferred out may be in no lineup)
+  data.gw_live_points = new Map(scores.elements.map((e) => [e.id, e.stats.total_points]));
 
   // Points breakdown per player and stat, summed over a double gameweek
   const rows = new Map();
@@ -400,8 +402,10 @@ document.addEventListener("visibilitychange", () => {
 // Three views, chosen from the Gameweek dropdown in the nav (and the URL, e.g.
 // #gameweek/players): the managers' table, every player picked in the league,
 // and the captains chosen
-const GW_VIEWS = { leaderboard: "Leaderboard", players: "Players", captains: "Captains" };
-const GW_RENDER = { leaderboard: gwLeaderboard, players: gwPlayers, captains: gwCaptains };
+const GW_VIEWS = { leaderboard: "Leaderboard", players: "Players", captains: "Captains",
+                   transfers: "Transfers" };
+const GW_RENDER = { leaderboard: gwLeaderboard, players: gwPlayers, captains: gwCaptains,
+                    transfers: gwTransfers };
 
 function renderGameweek() {
   const provisional = data.gw_final ? ""
@@ -549,6 +553,69 @@ function gwCaptains(provisional) {
     <p class="note">The captains chosen this gameweek, most popular first. Pts is the
       player's own score; tap a captain to see who chose him and what the armband
       earned each of them (x2, or x3 with Triple Captain).${provisional}</p>`;
+}
+
+// Every transfer made for this gameweek, grouped by manager and ranked on
+// net gain (points of players in minus players out, minus hits). Points are
+// live, with provisional bonus. Wildcard / Free Hit weeks are listed but
+// marked, as they don't count towards Net transfer points
+function gwTransfers(provisional) {
+  const gw = data.current_gw;
+  const managers = new Map(data.standings.map((s) => [s.entry, s.manager]));
+  const livePts = (el, stored) => {
+    const base = data.gw_live_points?.get(el) ?? stored;
+    return data.gw_final ? base : base + (live.provBonus.get(el) || 0);
+  };
+
+  const teams = data.gw_summary.map((s) => {
+    const moves = (byEntry.transfer_detail.get(s.entry) || [])
+      .filter((t) => t.gw === gw)
+      .map((t) => {
+        const inPts = livePts(t.element_in, t.in_points), outPts = livePts(t.element_out, t.out_points);
+        return { ...t, inPts, outPts, gain: inPts - outPts };
+      })
+      .sort((a, b) => b.gain - a.gain);
+    const counted = !["wildcard", "freehit"].includes(s.chip);
+    const hits = s.transfer_cost || 0;
+    const net = moves.reduce((sum, t) => sum + t.gain, 0) - hits;
+    return { s, moves, counted, hits, net };
+  });
+
+  // Managers who moved first (counted weeks by net, then chip weeks), then the rest
+  const order = (t) => (t.moves.length ? (t.counted ? 0 : 1) : 2);
+  teams.sort((a, b) => order(a) - order(b) || b.net - a.net ||
+                       managers.get(a.s.entry).localeCompare(managers.get(b.s.entry)));
+  const total = teams.reduce((n, t) => n + t.moves.length, 0);
+  const ranked = teams.filter((t) => order(t) === 0);
+  const ranks = tiedRanks(ranked, (t) => t.net);
+
+  const rows = teams.map((t) => {
+    const i = ranked.indexOf(t);
+    const chip = t.counted ? "" : ` <span class="tag">${chipName(t.s.chip)}</span>`;
+    const head = `<span class="rank">${i < 0 ? "" : ranks[i]}</span>
+        <span class="who"><b>${esc(managers.get(t.s.entry))}</b>${chip}</span>
+        <span class="num">${t.moves.length || "–"}</span>
+        <span class="num strong">${!t.moves.length && !t.hits ? "–" : t.counted ? tone(t.net) : "n/a"}</span>`;
+    if (!t.moves.length) return `<div class="row toggle">${head}</div>`;
+
+    const lines = t.moves.map((m) => line(
+      `${esc(m.player_in)} ${m.inPts} for ${esc(m.player_out)} ${m.outPts}`, tone(m.gain)));
+    if (t.hits) lines.push(line("Hit", hit(t.hits)));
+    return `<details data-key="t${t.s.entry}">
+        <summary class="row toggle">${head}</summary>
+        <div class="detail lineup">${block(`${t.moves.length} transfer${t.moves.length > 1 ? "s" : ""}`, "", lines)}</div>
+      </details>`;
+  });
+
+  return `<div class="list" style="--n:2">
+      <div class="row head toggle">
+        <span>#</span><span>Manager</span><span class="num">Moves</span><span class="num">Net</span>
+      </div>
+      ${rows.join("")}
+    </div>
+    <p class="note">${total} transfer${total === 1 ? "" : "s"} made for this gameweek. Net is
+      the points of players brought in minus players sold, minus hits; Wildcard and
+      Free Hit weeks are shown but don't count. Tap a manager to see their moves.${provisional}</p>`;
 }
 
 // Names for FPL's points categories, in FPL's order (used to sort too)

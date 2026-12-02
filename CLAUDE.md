@@ -124,8 +124,16 @@ with `?t=<now>`. `index.html` itself can still be up to 10 min old.
    manager's own range (min span 4 places); end dot green = climbed over the
    5 GWs, coral = dropped.
 2. **Gameweek** – nav dropdown (same as Metrics; both share `MENUS` in
-   app.js), current GW only, three views (`#gameweek/leaderboard`,
-   `#gameweek/players`, `#gameweek/captains`; `GW_VIEWS` / `GW_RENDER`).
+   app.js), current GW only, four views (`#gameweek/leaderboard`,
+   `#gameweek/players`, `#gameweek/captains`, `#gameweek/transfers`;
+   `GW_VIEWS` / `GW_RENDER`).
+   **Transfers** (`gwTransfers()`): every transfer for the current GW from
+   `transfer_detail`, grouped by manager, ranked by net (in − out − hits);
+   Wildcard/Free Hit managers tagged and unranked, non-movers listed last.
+   In/out points are live: `mergeLive` stores every player's points in
+   `data.gw_live_points` (sold players may be in no lineup) plus
+   provisional bonus; `transfer_detail` carries `element_in`/`element_out`
+   for this.
    **Captains** (`gwCaptains()`): each captain chosen, ranked by how many
    managers picked him (ties: more points, then name), with his own points;
    expands to those managers with the armband's points (×2, ×3 + TC badge),

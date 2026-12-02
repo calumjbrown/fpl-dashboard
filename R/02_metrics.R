@@ -224,8 +224,8 @@ build_metrics <- function() {
       gain    = in_points - out_points,
       counted = !chip %in% c("wildcard", "freehit")
     ) %>%
-    select(entry, gw, chip, counted, player_in, in_points,
-           player_out, out_points, gain)
+    select(entry, gw, chip, counted, element_in, player_in, in_points,
+           element_out, player_out, out_points, gain)
 
   # Every GW for every manager, so "no transfers" (0) and "Wildcard week"
   # (NA, not counted) can be told apart
