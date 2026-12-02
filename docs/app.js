@@ -587,15 +587,12 @@ function gwTransfers(provisional) {
   movers.sort((a, b) => b.counted - a.counted || b.net - a.net ||
                         managers.get(a.s.entry).localeCompare(managers.get(b.s.entry)));
   const total = movers.reduce((n, t) => n + t.moves.length, 0);
-  const ranked = movers.filter((t) => t.counted);
-  const ranks = tiedRanks(ranked, (t) => t.net);
 
   if (!movers.length) return `<p class="empty">No transfers made for this gameweek.</p>`;
 
-  // Each manager: a row (rank, name, hits, net), with every transfer listed
-  // underneath it - always visible, no tapping
+  // Each manager: a row (name, hits, net; no rank column), with every
+  // transfer listed underneath it - always visible, no tapping
   const rows = movers.map((t) => {
-    const i = ranked.indexOf(t);
     const chip = t.counted ? "" : ` <span class="tag">${chipName(t.s.chip)}</span>`;
     const moves = t.moves.map((m) => `<li>
         <span class="tx-swap"><b>${esc(m.player_in)}</b> ${m.inPts}<i>for</i>${esc(m.player_out)} ${m.outPts}</span>
@@ -603,7 +600,7 @@ function gwTransfers(provisional) {
       </li>`).join("");
     return `<div class="tx">
         <div class="row">
-          <span class="rank">${i < 0 ? "" : ranks[i]}</span>
+          <span></span>
           <span class="who"><b>${esc(managers.get(t.s.entry))}${chip}</b></span>
           <span class="num">${hit(t.hits)}</span>
           <span class="num strong">${t.counted ? tone(t.net) : "–"}</span>
@@ -612,9 +609,9 @@ function gwTransfers(provisional) {
       </div>`;
   });
 
-  return `<div class="list" style="--n:2">
+  return `<div class="list no-rank" style="--n:2">
       <div class="row head">
-        <span>#</span><span>Manager</span><span class="num">Hits</span><span class="num">Net</span>
+        <span></span><span>Manager</span><span class="num">Hits</span><span class="num">Net</span>
       </div>
       ${rows.join("")}
     </div>

@@ -418,6 +418,7 @@ details[open] summary.toggle::after { transform: translateY(-30%) rotate(-135deg
   list-style: none;
   font-size: .85rem;
 }
+.no-rank .tx-moves { padding-left: var(--pad); }  /* line up with the name */
 .tx-moves li {
   display: flex;
   justify-content: space-between;
