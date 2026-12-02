@@ -124,8 +124,13 @@ with `?t=<now>`. `index.html` itself can still be up to 10 min old.
    manager's own range (min span 4 places); end dot green = climbed over the
    5 GWs, coral = dropped.
 2. **Gameweek** – nav dropdown (same as Metrics; both share `MENUS` in
-   app.js), current GW only, two views (`#gameweek/leaderboard`,
-   `#gameweek/players`). **Players**: every player
+   app.js), current GW only, three views (`#gameweek/leaderboard`,
+   `#gameweek/players`, `#gameweek/captains`; `GW_VIEWS` / `GW_RENDER`).
+   **Captains** (`gwCaptains()`): each captain chosen, ranked by how many
+   managers picked him (ties: more points, then name), with his own points;
+   expands to those managers with the armband's points (×2, ×3 + TC badge),
+   or "didn't play, armband to <vice>" once a provisional/FPL vice switch
+   applies. Live, from the scored lineups. **Players**: every player
    picked by anyone in the league, by GW points (ties: most owned, then
    name), with Owned count; expands to who picked him (C/V/TC badge, points
    earned them incl. captain multiplier, or "bench"). Built in the browser

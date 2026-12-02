@@ -397,9 +397,11 @@ document.addEventListener("visibilitychange", () => {
 // The current gameweek only: ranked by points after hits, each manager
 // expanding to their lineup
 
-// Two views, chosen from the Gameweek dropdown in the nav (and the URL, e.g.
-// #gameweek/players): the managers' table, or every player picked in the league
-const GW_VIEWS = { leaderboard: "Leaderboard", players: "Players" };
+// Three views, chosen from the Gameweek dropdown in the nav (and the URL, e.g.
+// #gameweek/players): the managers' table, every player picked in the league,
+// and the captains chosen
+const GW_VIEWS = { leaderboard: "Leaderboard", players: "Players", captains: "Captains" };
+const GW_RENDER = { leaderboard: gwLeaderboard, players: gwPlayers, captains: gwCaptains };
 
 function renderGameweek() {
   const provisional = data.gw_final ? ""
@@ -408,7 +410,7 @@ function renderGameweek() {
       "player's match has ended.";
 
   return `<h2 class="page-title">Gameweek ${data.current_gw} · ${GW_VIEWS[gwView]}</h2>
-    ${gwView === "players" ? gwPlayers(provisional) : gwLeaderboard(provisional)}`;
+    ${GW_RENDER[gwView](provisional)}`;
 }
 
 function gwLeaderboard(provisional) {
@@ -488,6 +490,65 @@ function gwPlayers(provisional) {
     <p class="note">Every player picked by someone in the league this gameweek. Pts is
       the player's own score, including provisional bonus; tap a player to see
       who picked him and what he earned each of them (doubled as captain).${provisional}</p>`;
+}
+
+// The captains chosen this gameweek, most popular first (ties: more points
+// first, then name). Each expands to the managers who chose him and what the
+// armband earned them: x2, x3 with Triple Captain, or - if he didn't play -
+// which vice-captain took the armband instead
+function gwCaptains(provisional) {
+  const managers = new Map(data.standings.map((s) => [s.entry, s.manager]));
+  const chips = new Map(data.gw_summary.map((s) => [s.entry, s.chip]));
+  const leagueSize = data.standings.length;
+
+  const picks = [...live.byEntry].map(([entry, team]) => ({
+    entry, team, cap: team.rows.find((r) => r.is_captain),
+  })).filter((p) => p.cap);
+
+  // Group the managers by the player they captained
+  const byPlayer = new Map();
+  for (const p of picks) {
+    if (!byPlayer.has(p.cap.element)) byPlayer.set(p.cap.element, { ...p.cap, managers: [] });
+    byPlayer.get(p.cap.element).managers.push(p);
+  }
+  const sorted = [...byPlayer.values()].sort((a, b) =>
+    b.managers.length - a.managers.length || b.pts - a.pts || a.player.localeCompare(b.player));
+  const ranks = tiedRanks(sorted, (c) => c.managers.length);
+
+  const chosenBy = (c) => [...c.managers]
+    .sort((a, b) => managers.get(a.entry).localeCompare(managers.get(b.entry)))
+    .map(({ entry, team, cap }) => {
+      const tc = chips.get(entry) === "3xc";
+      const label = esc(managers.get(entry)) + (tc ? ` <span class="badge">TC</span>` : "");
+      if (cap.mult > 1) return line(label, cap.pts * cap.mult);
+      // Captain didn't count: say where the armband went, if anywhere
+      const vice = team.rows.find((r) => r.is_vice_captain && r.mult > 1);
+      return vice
+        ? line(`${label} · didn't play, armband to ${esc(vice.player)}`, vice.pts * vice.mult, "benched")
+        : line(`${label} · didn't play`, 0, "benched");
+    });
+
+  const rows = sorted.map((c, i) => `<details data-key="c${c.element}">
+      <summary class="row toggle">
+        <span class="rank">${ranks[i]}</span>
+        <span class="who"><b>${esc(c.player)}</b><small>${c.pos} · ${esc(c.club)}</small></span>
+        <span class="num">${c.managers.length}</span>
+        <span class="num strong">${c.pts}</span>
+      </summary>
+      <div class="detail lineup">
+        ${block(`Captained by ${c.managers.length} of ${leagueSize}`, "", chosenBy(c))}
+      </div>
+    </details>`);
+
+  return `<div class="list" style="--n:2">
+      <div class="row head toggle">
+        <span>#</span><span>Captain</span><span class="num">Picked</span><span class="num">Pts</span>
+      </div>
+      ${rows.join("")}
+    </div>
+    <p class="note">The captains chosen this gameweek, most popular first. Pts is the
+      player's own score; tap a captain to see who chose him and what the armband
+      earned each of them (x2, or x3 with Triple Captain).${provisional}</p>`;
 }
 
 // Names for FPL's points categories, in FPL's order (used to sort too)
