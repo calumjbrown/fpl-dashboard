@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-02 23:01:33 UTC",
+  "run_at": "2026-12-03 06:01:41 UTC",
   "current_gw": 13,
   "final_gws": 12,
   "managers": 15,
-  "api_calls": 50
+  "api_calls": 49
 }
