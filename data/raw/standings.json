@@ -29,12 +29,12 @@
     {
       "entry": 905504,
       "entry_name": "Makepeaces Mavericks",
-      "event_total": 14,
+      "event_total": 12,
       "last_rank": 1,
       "player_name": "Nic Makepeace",
       "rank": 2,
       "rank_sort": 2,
-      "total": 856
+      "total": 854
     },
     {
       "entry": 8605433,
@@ -57,24 +57,24 @@
       "total": 822
     },
     {
+      "entry": 5618693,
+      "entry_name": "Brown Town",
+      "event_total": 8,
+      "last_rank": 4,
+      "player_name": "Calum Brown",
+      "rank": 5,
+      "rank_sort": 5,
+      "total": 804
+    },
+    {
       "entry": 3072794,
       "entry_name": "Øde Toilette",
       "event_total": 13,
       "last_rank": 5,
       "player_name": "Joe Boyd-Morritt",
-      "rank": 5,
-      "rank_sort": 5,
-      "total": 802
-    },
-    {
-      "entry": 5618693,
-      "entry_name": "Brown Town",
-      "event_total": 5,
-      "last_rank": 4,
-      "player_name": "Calum Brown",
       "rank": 6,
       "rank_sort": 6,
-      "total": 801
+      "total": 802
     },
     {
       "entry": 1751789,
@@ -110,12 +110,12 @@
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 8,
+      "event_total": 11,
       "last_rank": 8,
       "player_name": "Matthew Kemp",
       "rank": 10,
       "rank_sort": 10,
-      "total": 764
+      "total": 767
     },
     {
       "entry": 168599,
@@ -130,43 +130,43 @@
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 13,
+      "event_total": 16,
       "last_rank": 12,
       "player_name": "Christopher Loadman",
       "rank": 12,
       "rank_sort": 12,
-      "total": 749
+      "total": 752
     },
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 26,
+      "event_total": 29,
       "last_rank": 13,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 13,
       "rank_sort": 13,
-      "total": 742
+      "total": 745
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/5868715/6c59abbd-c06c-47b4-9862-e22275eecbdb.png",
       "entry": 5868715,
       "entry_name": "Jersey Barnstormers",
-      "event_total": 14,
+      "event_total": 17,
       "last_rank": 14,
       "player_name": "Adam Hodgkins",
       "rank": 14,
       "rank_sort": 14,
-      "total": 693
+      "total": 696
     },
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 16,
+      "event_total": 19,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 627
+      "total": 630
     }
   ]
 }
