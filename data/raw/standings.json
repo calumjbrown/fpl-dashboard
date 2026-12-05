@@ -39,12 +39,22 @@
     {
       "entry": 8605433,
       "entry_name": "3 Little Piggies",
-      "event_total": 6,
+      "event_total": 7,
       "last_rank": 3,
       "player_name": "Eliott Wolstenholme",
       "rank": 3,
       "rank_sort": 3,
-      "total": 829
+      "total": 830
+    },
+    {
+      "entry": 7984273,
+      "entry_name": "Isidor's Bane",
+      "event_total": 19,
+      "last_rank": 7,
+      "player_name": "matthew henderson",
+      "rank": 4,
+      "rank_sort": 4,
+      "total": 798
     },
     {
       "entry": 5618693,
@@ -52,19 +62,9 @@
       "event_total": 2,
       "last_rank": 4,
       "player_name": "Calum Brown",
-      "rank": 4,
-      "rank_sort": 4,
-      "total": 798
-    },
-    {
-      "entry": 7984273,
-      "entry_name": "Isidor's Bane",
-      "event_total": 18,
-      "last_rank": 7,
-      "player_name": "matthew henderson",
       "rank": 5,
       "rank_sort": 5,
-      "total": 797
+      "total": 798
     },
     {
       "entry": 3072794,
