@@ -100,12 +100,22 @@
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 31,
+      "event_total": 27,
       "last_rank": 8,
       "player_name": "Matthew Kemp",
       "rank": 9,
       "rank_sort": 9,
-      "total": 787
+      "total": 783
+    },
+    {
+      "entry": 168599,
+      "entry_name": "Bryan Mbigbumo",
+      "event_total": 32,
+      "last_rank": 9,
+      "player_name": "Matthew Taberham",
+      "rank": 10,
+      "rank_sort": 10,
+      "total": 778
     },
     {
       "entry": 8562038,
@@ -113,19 +123,9 @@
       "event_total": 35,
       "last_rank": 11,
       "player_name": "Jonny Harbord",
-      "rank": 10,
-      "rank_sort": 10,
-      "total": 774
-    },
-    {
-      "entry": 168599,
-      "entry_name": "Bryan Mbigbumo",
-      "event_total": 25,
-      "last_rank": 9,
-      "player_name": "Matthew Taberham",
       "rank": 11,
       "rank_sort": 11,
-      "total": 771
+      "total": 774
     },
     {
       "entry": 8186920,
