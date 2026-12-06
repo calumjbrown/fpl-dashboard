@@ -59,12 +59,12 @@
     {
       "entry": 7984273,
       "entry_name": "Isidor's Bane",
-      "event_total": 46,
+      "event_total": 45,
       "last_rank": 7,
       "player_name": "matthew henderson",
       "rank": 5,
       "rank_sort": 5,
-      "total": 825
+      "total": 824
     },
     {
       "entry": 5618693,
@@ -90,12 +90,12 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
-      "event_total": 56,
+      "event_total": 55,
       "last_rank": 10,
       "player_name": "David Glanville",
       "rank": 8,
       "rank_sort": 8,
-      "total": 799
+      "total": 798
     },
     {
       "entry": 1190912,
@@ -128,21 +128,21 @@
       "total": 777
     },
     {
-      "entry": 5408113,
-      "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 55,
-      "last_rank": 13,
-      "player_name": "Jamie Stovin-Bradford",
-      "rank": 12,
-      "rank_sort": 12,
-      "total": 771
-    },
-    {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
       "event_total": 34,
       "last_rank": 12,
       "player_name": "Christopher Loadman",
+      "rank": 12,
+      "rank_sort": 12,
+      "total": 770
+    },
+    {
+      "entry": 5408113,
+      "entry_name": "Le Tiss' Tinfoilers",
+      "event_total": 54,
+      "last_rank": 13,
+      "player_name": "Jamie Stovin-Bradford",
       "rank": 13,
       "rank_sort": 13,
       "total": 770
