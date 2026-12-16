@@ -19,42 +19,42 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/8186839/b8ef6edc-d03a-463e-8592-50e43e9903bc.png",
       "entry": 5611625,
       "entry_name": "Barnaby's XI",
-      "event_total": 67,
+      "event_total": 73,
       "last_rank": 2,
       "player_name": "Barnaby Hodgkins",
       "rank": 1,
       "rank_sort": 1,
-      "total": 948
-    },
-    {
-      "entry": 905504,
-      "entry_name": "Makepeaces Mavericks",
-      "event_total": 32,
-      "last_rank": 1,
-      "player_name": "Nic Makepeace",
-      "rank": 2,
-      "rank_sort": 2,
-      "total": 923
+      "total": 954
     },
     {
       "entry": 8605433,
       "entry_name": "3 Little Piggies",
-      "event_total": 51,
+      "event_total": 61,
       "last_rank": 3,
       "player_name": "Eliott Wolstenholme",
+      "rank": 2,
+      "rank_sort": 2,
+      "total": 929
+    },
+    {
+      "entry": 905504,
+      "entry_name": "Makepeaces Mavericks",
+      "event_total": 36,
+      "last_rank": 1,
+      "player_name": "Nic Makepeace",
       "rank": 3,
       "rank_sort": 3,
-      "total": 919
+      "total": 927
     },
     {
       "entry": 7984273,
       "entry_name": "Isidor's Bane",
-      "event_total": 62,
+      "event_total": 70,
       "last_rank": 4,
       "player_name": "matthew henderson",
       "rank": 4,
       "rank_sort": 4,
-      "total": 892
+      "total": 900
     },
     {
       "entry": 5618693,
@@ -77,65 +77,65 @@
       "total": 888
     },
     {
+      "entry": 3072794,
+      "entry_name": "Øde Toilette",
+      "event_total": 39,
+      "last_rank": 5,
+      "player_name": "Joe Boyd-Morritt",
+      "rank": 7,
+      "rank_sort": 7,
+      "total": 867
+    },
+    {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
       "event_total": 50,
       "last_rank": 8,
       "player_name": "David Glanville",
-      "rank": 7,
-      "rank_sort": 7,
-      "total": 855
-    },
-    {
-      "entry": 3072794,
-      "entry_name": "Øde Toilette",
-      "event_total": 25,
-      "last_rank": 5,
-      "player_name": "Joe Boyd-Morritt",
       "rank": 8,
       "rank_sort": 8,
-      "total": 853
+      "total": 855
     },
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 46,
+      "event_total": 48,
       "last_rank": 9,
       "player_name": "Matthew Kemp",
       "rank": 9,
       "rank_sort": 9,
-      "total": 847
+      "total": 849
     },
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 58,
+      "event_total": 59,
       "last_rank": 12,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 10,
       "rank_sort": 10,
-      "total": 840
+      "total": 841
     },
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 45,
+      "event_total": 47,
       "last_rank": 10,
       "player_name": "Jonny Harbord",
       "rank": 11,
       "rank_sort": 11,
-      "total": 836
+      "total": 838
     },
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 60,
+      "event_total": 61,
       "last_rank": 13,
       "player_name": "Christopher Loadman",
       "rank": 12,
       "rank_sort": 12,
-      "total": 831
+      "total": 832
     },
     {
       "entry": 168599,
