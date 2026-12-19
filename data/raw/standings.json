@@ -39,12 +39,12 @@
     {
       "entry": 1751789,
       "entry_name": "STTTWOTL FC",
-      "event_total": 69,
+      "event_total": 71,
       "last_rank": 6,
       "player_name": "Emon Keshavarz",
       "rank": 3,
       "rank_sort": 3,
-      "total": 957
+      "total": 959
     },
     {
       "entry": 8605433,
@@ -59,12 +59,12 @@
     {
       "entry": 5618693,
       "entry_name": "Brown Town",
-      "event_total": 46,
+      "event_total": 47,
       "last_rank": 5,
       "player_name": "Calum Brown",
       "rank": 5,
       "rank_sort": 5,
-      "total": 935
+      "total": 936
     },
     {
       "entry": 7984273,
@@ -140,12 +140,12 @@
     {
       "entry": 168599,
       "entry_name": "Bryan Mbigbumo",
-      "event_total": 36,
+      "event_total": 35,
       "last_rank": 13,
       "player_name": "Matthew Taberham",
       "rank": 13,
       "rank_sort": 13,
-      "total": 857
+      "total": 856
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/5868715/6c59abbd-c06c-47b4-9862-e22275eecbdb.png",
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 22,
+      "event_total": 24,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 745
+      "total": 747
     }
   ]
 }
