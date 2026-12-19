@@ -19,32 +19,32 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/8186839/b8ef6edc-d03a-463e-8592-50e43e9903bc.png",
       "entry": 5611625,
       "entry_name": "Barnaby's XI",
-      "event_total": 35,
+      "event_total": 34,
       "last_rank": 1,
       "player_name": "Barnaby Hodgkins",
       "rank": 1,
       "rank_sort": 1,
-      "total": 989
+      "total": 988
     },
     {
       "entry": 905504,
       "entry_name": "Makepeaces Mavericks",
-      "event_total": 60,
+      "event_total": 59,
       "last_rank": 3,
       "player_name": "Nic Makepeace",
       "rank": 2,
       "rank_sort": 2,
-      "total": 987
+      "total": 986
     },
     {
       "entry": 1751789,
       "entry_name": "STTTWOTL FC",
-      "event_total": 68,
+      "event_total": 66,
       "last_rank": 6,
       "player_name": "Emon Keshavarz",
       "rank": 3,
       "rank_sort": 3,
-      "total": 956
+      "total": 954
     },
     {
       "entry": 8605433,
@@ -59,12 +59,12 @@
     {
       "entry": 5618693,
       "entry_name": "Brown Town",
-      "event_total": 43,
+      "event_total": 41,
       "last_rank": 5,
       "player_name": "Calum Brown",
       "rank": 5,
       "rank_sort": 5,
-      "total": 932
+      "total": 930
     },
     {
       "entry": 7984273,
@@ -80,32 +80,32 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
-      "event_total": 71,
+      "event_total": 70,
       "last_rank": 8,
       "player_name": "David Glanville",
       "rank": 7,
       "rank_sort": 7,
-      "total": 926
+      "total": 925
     },
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 66,
+      "event_total": 65,
       "last_rank": 9,
       "player_name": "Matthew Kemp",
       "rank": 8,
       "rank_sort": 8,
-      "total": 915
+      "total": 914
     },
     {
       "entry": 3072794,
       "entry_name": "Øde Toilette",
-      "event_total": 45,
+      "event_total": 44,
       "last_rank": 7,
       "player_name": "Joe Boyd-Morritt",
       "rank": 9,
       "rank_sort": 9,
-      "total": 908
+      "total": 907
     },
     {
       "entry": 8562038,
@@ -120,12 +120,12 @@
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 37,
+      "event_total": 36,
       "last_rank": 10,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 11,
       "rank_sort": 11,
-      "total": 874
+      "total": 873
     },
     {
       "entry": 8186920,
@@ -140,33 +140,33 @@
     {
       "entry": 168599,
       "entry_name": "Bryan Mbigbumo",
-      "event_total": 34,
+      "event_total": 33,
       "last_rank": 13,
       "player_name": "Matthew Taberham",
       "rank": 13,
       "rank_sort": 13,
-      "total": 855
+      "total": 854
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/5868715/6c59abbd-c06c-47b4-9862-e22275eecbdb.png",
       "entry": 5868715,
       "entry_name": "Jersey Barnstormers",
-      "event_total": 31,
+      "event_total": 30,
       "last_rank": 14,
       "player_name": "Adam Hodgkins",
       "rank": 14,
       "rank_sort": 14,
-      "total": 836
+      "total": 835
     },
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 22,
+      "event_total": 20,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 745
+      "total": 743
     }
   ]
 }
