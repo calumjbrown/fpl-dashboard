@@ -29,12 +29,12 @@
     {
       "entry": 905504,
       "entry_name": "Makepeaces Mavericks",
-      "event_total": 91,
+      "event_total": 89,
       "last_rank": 3,
       "player_name": "Nic Makepeace",
       "rank": 2,
       "rank_sort": 2,
-      "total": 1018
+      "total": 1016
     },
     {
       "entry": 8605433,
@@ -79,12 +79,12 @@
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 110,
+      "event_total": 108,
       "last_rank": 9,
       "player_name": "Matthew Kemp",
       "rank": 7,
       "rank_sort": 7,
-      "total": 959
+      "total": 957
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
@@ -100,12 +100,12 @@
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 107,
+      "event_total": 105,
       "last_rank": 11,
       "player_name": "Jonny Harbord",
       "rank": 9,
       "rank_sort": 9,
-      "total": 945
+      "total": 943
     },
     {
       "entry": 3072794,
@@ -130,12 +130,12 @@
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 73,
+      "event_total": 71,
       "last_rank": 10,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 12,
       "rank_sort": 12,
-      "total": 910
+      "total": 908
     },
     {
       "entry": 168599,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 66,
+      "event_total": 62,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 789
+      "total": 785
     }
   ]
 }
