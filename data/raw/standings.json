@@ -29,12 +29,12 @@
     {
       "entry": 905504,
       "entry_name": "Makepeaces Mavericks",
-      "event_total": 90,
+      "event_total": 92,
       "last_rank": 3,
       "player_name": "Nic Makepeace",
       "rank": 2,
       "rank_sort": 2,
-      "total": 1017
+      "total": 1019
     },
     {
       "entry": 8605433,
@@ -67,24 +67,24 @@
       "total": 971
     },
     {
+      "entry": 1190912,
+      "entry_name": "tbc",
+      "event_total": 111,
+      "last_rank": 9,
+      "player_name": "Matthew Kemp",
+      "rank": 6,
+      "rank_sort": 6,
+      "total": 960
+    },
+    {
       "entry": 5618693,
       "entry_name": "Brown Town",
       "event_total": 70,
       "last_rank": 5,
       "player_name": "Calum Brown",
-      "rank": 6,
-      "rank_sort": 6,
-      "total": 959
-    },
-    {
-      "entry": 1190912,
-      "entry_name": "tbc",
-      "event_total": 109,
-      "last_rank": 9,
-      "player_name": "Matthew Kemp",
       "rank": 7,
       "rank_sort": 7,
-      "total": 958
+      "total": 959
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
@@ -100,12 +100,12 @@
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 103,
+      "event_total": 105,
       "last_rank": 11,
       "player_name": "Jonny Harbord",
       "rank": 9,
       "rank_sort": 9,
-      "total": 941
+      "total": 943
     },
     {
       "entry": 3072794,
@@ -130,12 +130,12 @@
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 72,
+      "event_total": 74,
       "last_rank": 10,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 12,
       "rank_sort": 12,
-      "total": 909
+      "total": 911
     },
     {
       "entry": 168599,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 64,
+      "event_total": 68,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 787
+      "total": 791
     }
   ]
 }
