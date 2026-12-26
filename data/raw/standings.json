@@ -79,12 +79,12 @@
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 27,
+      "event_total": 33,
       "last_rank": 9,
       "player_name": "Jonny Harbord",
       "rank": 7,
       "rank_sort": 7,
-      "total": 976
+      "total": 982
     },
     {
       "entry": 1190912,
@@ -100,12 +100,12 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
-      "event_total": 9,
+      "event_total": 11,
       "last_rank": 8,
       "player_name": "David Glanville",
       "rank": 9,
       "rank_sort": 9,
-      "total": 962
+      "total": 964
     },
     {
       "entry": 3072794,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 16,
+      "event_total": 17,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 813
+      "total": 814
     }
   ]
 }
