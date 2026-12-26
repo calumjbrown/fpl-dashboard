@@ -19,12 +19,12 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/8186839/b8ef6edc-d03a-463e-8592-50e43e9903bc.png",
       "entry": 5611625,
       "entry_name": "Barnaby's XI",
-      "event_total": 40,
+      "event_total": 39,
       "last_rank": 1,
       "player_name": "Barnaby Hodgkins",
       "rank": 1,
       "rank_sort": 1,
-      "total": 1072
+      "total": 1071
     },
     {
       "entry": 905504,
@@ -49,22 +49,22 @@
     {
       "entry": 7984273,
       "entry_name": "Isidor's Bane",
-      "event_total": 30,
+      "event_total": 29,
       "last_rank": 4,
       "player_name": "matthew henderson",
       "rank": 4,
       "rank_sort": 4,
-      "total": 1011
+      "total": 1010
     },
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 42,
+      "event_total": 41,
       "last_rank": 7,
       "player_name": "Matthew Kemp",
       "rank": 5,
       "rank_sort": 5,
-      "total": 1000
+      "total": 999
     },
     {
       "entry": 8562038,
@@ -100,12 +100,12 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
-      "event_total": 29,
+      "event_total": 28,
       "last_rank": 8,
       "player_name": "David Glanville",
       "rank": 9,
       "rank_sort": 9,
-      "total": 982
+      "total": 981
     },
     {
       "entry": 5408113,
@@ -130,23 +130,23 @@
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 33,
+      "event_total": 32,
       "last_rank": 11,
       "player_name": "Christopher Loadman",
       "rank": 12,
       "rank_sort": 12,
-      "total": 962
+      "total": 961
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/5868715/6c59abbd-c06c-47b4-9862-e22275eecbdb.png",
       "entry": 5868715,
       "entry_name": "Jersey Barnstormers",
-      "event_total": 55,
+      "event_total": 54,
       "last_rank": 13,
       "player_name": "Adam Hodgkins",
       "rank": 13,
       "rank_sort": 13,
-      "total": 941
+      "total": 940
     },
     {
       "entry": 168599,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 51,
+      "event_total": 50,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 848
+      "total": 847
     }
   ]
 }
