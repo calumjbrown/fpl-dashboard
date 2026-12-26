@@ -49,12 +49,22 @@
     {
       "entry": 7984273,
       "entry_name": "Isidor's Bane",
-      "event_total": 28,
+      "event_total": 30,
       "last_rank": 4,
       "player_name": "matthew henderson",
       "rank": 4,
       "rank_sort": 4,
-      "total": 1009
+      "total": 1011
+    },
+    {
+      "entry": 1751789,
+      "entry_name": "STTTWOTL FC",
+      "event_total": 24,
+      "last_rank": 5,
+      "player_name": "Emon Keshavarz",
+      "rank": 5,
+      "rank_sort": 5,
+      "total": 1001
     },
     {
       "entry": 8562038,
@@ -62,50 +72,40 @@
       "event_total": 51,
       "last_rank": 9,
       "player_name": "Jonny Harbord",
-      "rank": 5,
-      "rank_sort": 5,
+      "rank": 6,
+      "rank_sort": 6,
       "total": 1000
     },
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 41,
+      "event_total": 42,
       "last_rank": 7,
       "player_name": "Matthew Kemp",
-      "rank": 6,
-      "rank_sort": 6,
-      "total": 999
-    },
-    {
-      "entry": 1751789,
-      "entry_name": "STTTWOTL FC",
-      "event_total": 21,
-      "last_rank": 5,
-      "player_name": "Emon Keshavarz",
       "rank": 7,
       "rank_sort": 7,
-      "total": 998
+      "total": 1000
     },
     {
       "entry": 5618693,
       "entry_name": "Brown Town",
-      "event_total": 22,
+      "event_total": 23,
       "last_rank": 6,
       "player_name": "Calum Brown",
       "rank": 8,
       "rank_sort": 8,
-      "total": 995
+      "total": 996
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
-      "event_total": 31,
+      "event_total": 32,
       "last_rank": 8,
       "player_name": "David Glanville",
       "rank": 9,
       "rank_sort": 9,
-      "total": 984
+      "total": 985
     },
     {
       "entry": 5408113,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 50,
+      "event_total": 52,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 847
+      "total": 849
     }
   ]
 }
