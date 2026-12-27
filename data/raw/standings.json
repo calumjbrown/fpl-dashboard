@@ -29,22 +29,22 @@
     {
       "entry": 905504,
       "entry_name": "Makepeaces Mavericks",
-      "event_total": 69,
+      "event_total": 71,
       "last_rank": 2,
       "player_name": "Nic Makepeace",
       "rank": 2,
       "rank_sort": 2,
-      "total": 1086
+      "total": 1088
     },
     {
       "entry": 8605433,
       "entry_name": "3 Little Piggies",
-      "event_total": 68,
+      "event_total": 70,
       "last_rank": 3,
       "player_name": "Eliott Wolstenholme",
       "rank": 3,
       "rank_sort": 3,
-      "total": 1051
+      "total": 1053
     },
     {
       "entry": 7984273,
@@ -59,12 +59,12 @@
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 71,
+      "event_total": 75,
       "last_rank": 7,
       "player_name": "Matthew Kemp",
       "rank": 5,
       "rank_sort": 5,
-      "total": 1029
+      "total": 1033
     },
     {
       "entry": 1751789,
@@ -100,12 +100,12 @@
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 64,
+      "event_total": 66,
       "last_rank": 9,
       "player_name": "Jonny Harbord",
       "rank": 9,
       "rank_sort": 9,
-      "total": 1013
+      "total": 1015
     },
     {
       "entry": 8186920,
@@ -120,22 +120,22 @@
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 75,
+      "event_total": 79,
       "last_rank": 12,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 11,
       "rank_sort": 11,
-      "total": 990
+      "total": 994
     },
     {
       "entry": 3072794,
       "entry_name": "Øde Toilette",
-      "event_total": 50,
+      "event_total": 52,
       "last_rank": 10,
       "player_name": "Joe Boyd-Morritt",
       "rank": 12,
       "rank_sort": 12,
-      "total": 986
+      "total": 988
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/5868715/6c59abbd-c06c-47b4-9862-e22275eecbdb.png",
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 72,
+      "event_total": 74,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 869
+      "total": 871
     }
   ]
 }
