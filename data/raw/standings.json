@@ -19,12 +19,12 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/8186839/b8ef6edc-d03a-463e-8592-50e43e9903bc.png",
       "entry": 5611625,
       "entry_name": "Barnaby's XI",
-      "event_total": 51,
+      "event_total": 52,
       "last_rank": 1,
       "player_name": "Barnaby Hodgkins",
       "rank": 1,
       "rank_sort": 1,
-      "total": 1083
+      "total": 1084
     },
     {
       "entry": 905504,
@@ -49,12 +49,12 @@
     {
       "entry": 1190912,
       "entry_name": "tbc",
-      "event_total": 68,
+      "event_total": 69,
       "last_rank": 7,
       "player_name": "Matthew Kemp",
       "rank": 4,
       "rank_sort": 4,
-      "total": 1026
+      "total": 1027
     },
     {
       "entry": 1751789,
@@ -69,12 +69,12 @@
     {
       "entry": 7984273,
       "entry_name": "Isidor's Bane",
-      "event_total": 33,
+      "event_total": 34,
       "last_rank": 4,
       "player_name": "matthew henderson",
       "rank": 6,
       "rank_sort": 6,
-      "total": 1014
+      "total": 1015
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
@@ -90,12 +90,12 @@
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 63,
+      "event_total": 61,
       "last_rank": 9,
       "player_name": "Jonny Harbord",
       "rank": 8,
       "rank_sort": 8,
-      "total": 1012
+      "total": 1010
     },
     {
       "entry": 5618693,
@@ -120,12 +120,12 @@
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 56,
+      "event_total": 57,
       "last_rank": 11,
       "player_name": "Christopher Loadman",
       "rank": 11,
       "rank_sort": 11,
-      "total": 985
+      "total": 986
     },
     {
       "entry": 3072794,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 69,
+      "event_total": 70,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 866
+      "total": 867
     }
   ]
 }
