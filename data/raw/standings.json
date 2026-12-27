@@ -19,22 +19,22 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/8186839/b8ef6edc-d03a-463e-8592-50e43e9903bc.png",
       "entry": 5611625,
       "entry_name": "Barnaby's XI",
-      "event_total": 69,
+      "event_total": 77,
       "last_rank": 1,
       "player_name": "Barnaby Hodgkins",
       "rank": 1,
       "rank_sort": 1,
-      "total": 1101
+      "total": 1109
     },
     {
       "entry": 905504,
       "entry_name": "Makepeaces Mavericks",
-      "event_total": 57,
+      "event_total": 61,
       "last_rank": 2,
       "player_name": "Nic Makepeace",
       "rank": 2,
       "rank_sort": 2,
-      "total": 1074
+      "total": 1078
     },
     {
       "entry": 8605433,
@@ -57,24 +57,24 @@
       "total": 1027
     },
     {
+      "entry": 7984273,
+      "entry_name": "Isidor's Bane",
+      "event_total": 41,
+      "last_rank": 4,
+      "player_name": "matthew henderson",
+      "rank": 5,
+      "rank_sort": 5,
+      "total": 1022
+    },
+    {
       "entry": 1751789,
       "entry_name": "STTTWOTL FC",
       "event_total": 42,
       "last_rank": 5,
       "player_name": "Emon Keshavarz",
-      "rank": 5,
-      "rank_sort": 5,
-      "total": 1019
-    },
-    {
-      "entry": 7984273,
-      "entry_name": "Isidor's Bane",
-      "event_total": 36,
-      "last_rank": 4,
-      "player_name": "matthew henderson",
       "rank": 6,
       "rank_sort": 6,
-      "total": 1017
+      "total": 1019
     },
     {
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
@@ -110,12 +110,12 @@
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 66,
+      "event_total": 70,
       "last_rank": 11,
       "player_name": "Christopher Loadman",
       "rank": 10,
       "rank_sort": 10,
-      "total": 995
+      "total": 999
     },
     {
       "entry": 5408113,
@@ -151,12 +151,12 @@
     {
       "entry": 168599,
       "entry_name": "Bryan Mbigbumo",
-      "event_total": 38,
+      "event_total": 42,
       "last_rank": 14,
       "player_name": "Matthew Taberham",
       "rank": 14,
       "rank_sort": 14,
-      "total": 921
+      "total": 925
     },
     {
       "entry": 8320512,
