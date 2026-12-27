@@ -80,12 +80,12 @@
       "club_badge_src": "https://fantasy.premierleague.com/gcs/plfpl-production-adobe-approved/plfpl-production/6166238/49d27b4b-11b5-419c-bab9-c2ab0af62d32.png",
       "entry": 6777022,
       "entry_name": "Rambunctious",
-      "event_total": 66,
+      "event_total": 65,
       "last_rank": 8,
       "player_name": "David Glanville",
       "rank": 7,
       "rank_sort": 7,
-      "total": 1019
+      "total": 1018
     },
     {
       "entry": 5618693,
@@ -100,32 +100,32 @@
     {
       "entry": 8562038,
       "entry_name": "Frank The Tank",
-      "event_total": 65,
+      "event_total": 63,
       "last_rank": 9,
       "player_name": "Jonny Harbord",
       "rank": 9,
       "rank_sort": 9,
-      "total": 1014
+      "total": 1012
     },
     {
       "entry": 8186920,
       "entry_name": "Sesko Meal Deal",
-      "event_total": 80,
+      "event_total": 79,
       "last_rank": 11,
       "player_name": "Christopher Loadman",
       "rank": 10,
       "rank_sort": 10,
-      "total": 1009
+      "total": 1008
     },
     {
       "entry": 5408113,
       "entry_name": "Le Tiss' Tinfoilers",
-      "event_total": 75,
+      "event_total": 74,
       "last_rank": 12,
       "player_name": "Jamie Stovin-Bradford",
       "rank": 11,
       "rank_sort": 11,
-      "total": 990
+      "total": 989
     },
     {
       "entry": 3072794,
@@ -161,12 +161,12 @@
     {
       "entry": 8320512,
       "entry_name": "fcmcp",
-      "event_total": 73,
+      "event_total": 71,
       "last_rank": 15,
       "player_name": "Alex Macpherson",
       "rank": 15,
       "rank_sort": 15,
-      "total": 870
+      "total": 868
     }
   ]
 }
