@@ -153,6 +153,11 @@ with `?t=<now>`. `index.html` itself can still be up to 10 min old.
    the lineup expands to a list: stat | count (goals = 1) | points (goals = 4),
    from FPL's `explain` (`gw_breakdown`), plus a captain/TC line. (A
    column-per-stat table was tried and rejected by the owner as messy.)
+   Under each manager's name, a strip of boxes (`playedStrip()`, `.pips`):
+   one per counting player (XI after auto-subs; 15 with Bench Boost),
+   solid = his club's matches have ended, striped = a match in progress,
+   empty = still to play; sorted done → live → todo like a progress bar.
+   State comes from `live.matchState(team_id)` (fixtures' started/ended).
 3. **Metrics** – nav dropdown (Net transfer points, Cards, Missed points,
    DFYTer Index, Pints, Squad value); definitions agreed below.
 4. **Chip monitor** – which chips each manager has left and when they played them.

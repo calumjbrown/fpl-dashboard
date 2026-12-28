@@ -187,7 +187,15 @@ function computeLive() {
   const teamDone = (team) => (teamFixtures.get(team) || []).every((f) => f.ended);
   const summary = new Map(data.gw_summary.map((s) => [s.entry, s]));
 
-  live = { provBonus, bps, byEntry: new Map() };
+  // Where a club's gameweek stands: "done" (all its matches ended, or it has
+  // none), "live" (a match in progress) or "todo" (still to play)
+  const matchState = (team) => {
+    const fs = teamFixtures.get(team) || [];
+    if (data.gw_final || fs.every((f) => f.ended)) return "done";
+    return fs.some((f) => f.started && !f.ended) ? "live" : "todo";
+  };
+
+  live = { provBonus, bps, matchState, byEntry: new Map() };
   for (const [entry, picks] of groupBy(data.gw_lineups, "entry")) {
     const s = summary.get(entry) || {};
     live.byEntry.set(entry, scoreTeam(picks, s.chip, s.transfer_cost || 0, teamDone));
@@ -425,7 +433,7 @@ function gwLeaderboard(provisional) {
   const rows = sorted.map((s, i) => `<details data-key="m${s.entry}">
       <summary class="row toggle">
         <span class="rank">${ranks[i]}</span>
-        ${who(s)}
+        <span class="who"><b>${esc(s.manager)}</b><small>${esc(s.team)}</small>${playedStrip(s)}</span>
         <span class="num">${hit(s.transfer_cost)}</span>
         <span class="num strong">${s.gw_points}</span>
       </summary>
@@ -441,6 +449,22 @@ function gwLeaderboard(provisional) {
     <p class="note">Ranked on points before transfer hits; hits are shown but
       don't count here (they still come off the season total).${provisional}
       Tap a manager to see their team.</p>`;
+}
+
+// One box per player currently counting (the XI after auto-subs; all 15 with
+// Bench Boost): solid = his matches are over, striped = playing now, empty =
+// still to play. Ordered that way, so it reads like a progress bar
+function playedStrip(s) {
+  const team = live.byEntry.get(s.entry);
+  if (!team) return "";
+  const players = s.chip === "bboost" && !data.gw_final ? team.rows : team.xi;
+  const order = ["done", "live", "todo"];
+  const states = players.map((p) => live.matchState(p.team_id))
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const n = (st) => states.filter((x) => x === st).length;
+  const label = `${n("done")} played, ${n("live")} playing, ${n("todo")} to play`;
+  return `<span class="pips" title="${label}" aria-label="${label}">${
+    states.map((st) => `<i class="pip ${st}"></i>`).join("")}</span>`;
 }
 
 // Every player picked by anyone in the league this gameweek, highest score

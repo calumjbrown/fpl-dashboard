@@ -409,6 +409,21 @@ details[open] summary.toggle::after { transform: translateY(-30%) rotate(-135deg
 
 .empty { padding: 8px 0; font-size: .85rem; color: var(--muted); }
 
+/* Gameweek leaderboard: one box per counting player under the manager's
+   name - solid = played, striped = playing now, empty = still to play */
+.pips { display: flex; gap: 2px; margin-top: 5px; }
+.pip {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+}
+.pip.done { background: var(--accent); }
+.pip.live {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 3.5px);
+}
+.pip.todo { border-color: var(--line); }
+
 /* Gameweek transfers: each manager's row with their transfers listed
    underneath, lined up with the manager column (no expanding) */
 .tx .row > * { padding-bottom: 4px; }
