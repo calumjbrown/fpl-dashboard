@@ -763,7 +763,9 @@ const METRICS = {
     note: "Bench: points lost by not picking your best possible XI, i.e. bench " +
           "players who outscored a starter they could legally have replaced " +
           "(formation rules apply; not counted in Bench Boost weeks). Captain: " +
-          "points lost by not giving the armband to the squad's top scorer.",
+          "points lost by not giving the armband to the squad's top scorer " +
+          "(the doubled difference, tripled with Triple Captain). Only gameweeks " +
+          "FPL has finalised are included.",
     cols: [
       { head: "Bench", value: (s) => s.bench_points },
       { head: "Capt", value: (s) => s.captain_gap },
@@ -903,7 +905,7 @@ function missedDetail(entry) {
     const tc = w.chip === "3xc" ? " (TC)" : "";
     const captain = w.armband_player === null
       ? line("Captain and vice both didn't play", w.captain_gap)
-      : line(`Armband ${esc(w.armband_player)} ${w.armband_points}${tc} · ` +
+      : line(`Armband: ${esc(w.armband_player)} ${w.armband_points}${tc} · ` +
              `best ${esc(w.best_player)} ${w.best_points}`, w.captain_gap);
 
     return gwBlock(w.gw, w.missed_points, [...bench, captain]);

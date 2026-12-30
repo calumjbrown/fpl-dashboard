@@ -269,7 +269,14 @@ build_metrics <- function() {
   # auto-subs), raw points with no captain multiplier. So a bench player only
   # counts if he could legally have replaced a lower-scoring starter. Zero
   # in Bench Boost weeks. bench_in / bench_out name the swaps.
-  # Captain gap = (best player - armband wearer) x the extra multiplier
+  # Captain gap = (best player - armband wearer) x the full multiplier, i.e.
+  # what the armband would have earned on the top scorer minus what it did
+  # earn (owner's rule: best 10, captain 5 -> 20 - 10 = 10; x3 with TC).
+  # Only gameweeks FPL has finalised (finished and data_checked) count
+  final_gws <- bootstrap$events %>%
+    filter(finished, data_checked) %>%
+    pull(id)
+
   bench_gap <- squad %>%
     mutate(started = pick_multiplier > 0) %>%
     group_by(gw, entry) %>%
@@ -288,6 +295,7 @@ build_metrics <- function() {
     ungroup()
 
   gw_missed <- squad %>%
+    filter(gw %in% final_gws) %>%
     group_by(gw, entry, cap_mult) %>%
     summarise(
       best_points    = max(points),
@@ -302,7 +310,7 @@ build_metrics <- function() {
     mutate(
       bench_points  = if_else(chip %in% "bboost", 0, bench_gain),
       across(c(bench_in, bench_out), ~ if_else(chip %in% "bboost", "", .x)),
-      captain_gap   = (best_points - armband_points) * (cap_mult - 1),
+      captain_gap   = (best_points - armband_points) * cap_mult,
       missed_points = bench_points + captain_gap
     ) %>%
     select(-bench_gain)
@@ -335,11 +343,8 @@ build_metrics <- function() {
   # owner's rule, so a -4 can't decide it) and you down a pint. Joint-bottom:
   # everyone tied drinks. A gameweek only counts once its
   # points are final: FPL marks it finished and data_checked (bonus and any
-  # corrections applied), usually the day after the last match
-  final_gws <- bootstrap$events %>%
-    filter(finished, data_checked) %>%
-    pull(id)
-
+  # corrections applied), usually the day after the last match (`final_gws`,
+  # defined under Missed points above)
   gw_pints <- gw_info %>%
     filter(gw %in% final_gws) %>%
     left_join(managers %>% select(entry, manager), by = "entry") %>%

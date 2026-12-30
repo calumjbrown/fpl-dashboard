@@ -260,9 +260,13 @@ All computed per manager per gameweek, then summed for the season.
   in Bench Boost weeks.
   `bench_in` / `bench_out` name the swaps for the GW breakdown.
 - Captain gap = (highest-scoring player in the 15 − armband wearer's points)
-  × (multiplier − 1). So ×1 normally, ×2 in Triple Captain weeks.
+  × multiplier. So ×2 normally, ×3 in Triple Captain weeks (owner changed
+  this on 30 Dec 2026 from × (multiplier − 1): best 10 vs captain 5 is
+  20 − 10 = 10, not 5).
 - Armband wearer = captain if he played (minutes > 0), else vice-captain if he
-  played, else nobody (armband points = 0). Provisional during a live GW.
+  played, else nobody (armband points = 0).
+- Only finalised GWs count (event `finished` AND `data_checked`, same
+  `final_gws` as Pints); the current GW is left out until then.
 
 **DFYTer Index** (owner's own metric)
 - Per GW, each player's score = (managers with him in their 15 − 1) ÷
