@@ -840,6 +840,46 @@ function valueDetail(entry) {
   }).reverse().join("");
 }
 
+// GW1 team: what each manager would have scored keeping their GW1 squad,
+// XI, bench order and captain all season (no transfers, no chips), with
+// FPL's auto-subs and vice-captain rule. Built in R (gw1_detail); finalised
+// gameweeks only. Variance = that total minus the official total (after hits)
+METRICS.gw1 = {
+  label: "GW1",
+  note: "What each manager would have scored keeping their GW1 team all season: " +
+        "same 15, starting XI, bench order and captain, no transfers and no chips. " +
+        "Starters who didn't play are auto-subbed and the armband passes to the " +
+        "vice-captain, as FPL would. Var is that total minus the actual total " +
+        "after hits: positive means they'd have been better off leaving it alone. " +
+        "Finalised gameweeks only. Tap a manager to see what each player earned.",
+  cols: [
+    { head: "Pts", value: (s) => s.gw1_total ?? "–" },
+    { head: "Var", value: (s) => (s.gw1_variance == null ? "–" : tone(s.gw1_variance)), main: true },
+  ],
+  score: (s) => s.gw1_total ?? -Infinity,  // highest GW1-team total at the top
+  detail: gw1Detail,
+};
+
+function gw1Detail(entry) {
+  const picks = [...(byEntry.gw1_detail.get(entry) || [])].sort((a, b) => a.position - b.position);
+  if (!picks.length) return `<p class="empty">No GW1 team.</p>`;
+
+  const playerLine = (p) => {
+    const badge = p.is_captain ? "C" : p.is_vice_captain ? "V" : "";
+    const notes = [`${p.played} played`];
+    if (p.captained) notes.push(`captain ${p.captained}`);
+    if (p.sub_on) notes.push(`on as sub ${p.sub_on}`);
+    if (p.subbed_off) notes.push(`subbed off ${p.subbed_off}`);
+    return line(`${esc(p.player)} <small>${p.pos} · ${esc(p.club)}</small>` +
+                (badge ? ` <span class="badge">${badge}</span>` : "") +
+                `<br><small>${notes.join(" · ")}</small>`, p.points);
+  };
+  const sum = (ps) => ps.reduce((n, p) => n + p.points, 0);
+  const xi = picks.filter((p) => p.position <= 11), bench = picks.filter((p) => p.position > 11);
+  return block("Starting XI", sum(xi), xi.map(playerLine)) +
+         block("Bench", sum(bench), bench.map(playerLine));
+}
+
 const pct = (x) => (x * 100).toFixed(1) + "%";
 
 function dfyterDetail(entry) {
@@ -1204,7 +1244,7 @@ function setMenu(name) {
 
 function indexData() {
   for (const key of ["gw_transfers", "transfer_detail", "card_detail", "gw_missed",
-                     "gw_dfyter", "gw_pints", "gw_value"]) {
+                     "gw_dfyter", "gw_pints", "gw_value", "gw1_detail"]) {
     byEntry[key] = groupBy(data[key], "entry");
   }
   byElement = groupBy(data.gw_breakdown, "element");

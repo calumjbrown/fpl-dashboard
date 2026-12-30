@@ -117,6 +117,31 @@ best_xi <- function(element, pos, points, started) {
   element[options[[order(-total, -starters)[1]]]]
 }
 
+# FPL's automatic substitutions for one manager's GW, given the 15 in pick
+# order (1-11 starting, 12-15 bench in order). Each starter who played no
+# minutes is replaced by the first bench player, in order, who played and
+# keeps the formation legal (1 GKP, 3+ DEF, 2+ MID, 1+ FWD); a goalkeeper
+# only by the bench goalkeeper. Returns TRUE for the 11 who end up counting
+sim_xi <- function(pos, minutes) {
+  legal <- function(x) {
+    n <- function(p) sum(pos[x] == p)
+    n("GKP") == 1 && n("DEF") >= 3 && n("MID") >= 2 && n("FWD") >= 1
+  }
+  xi <- 1:11
+  used <- integer(0)
+  for (out in xi[minutes[xi] == 0]) {
+    for (b in setdiff(12:15, used)) {
+      if ((pos[out] == "GKP") != (pos[b] == "GKP") || minutes[b] == 0) next
+      trial <- replace(xi, xi == out, b)
+      if (!legal(trial)) next
+      xi <- trial
+      used <- c(used, b)
+      break
+    }
+  }
+  seq_along(pos) %in% xi
+}
+
 # Metrics -----------------------------------------------------------------------
 
 build_metrics <- function() {
@@ -380,6 +405,70 @@ build_metrics <- function() {
     ungroup() %>%
     select(entry, gw, total, league_rank)
 
+  # 7. GW1 team ------------------------------------------------------------------
+  # What each manager would have scored keeping their GW1 squad, starting XI,
+  # bench order and captain all season: no transfers and no chips (captain
+  # always x2). Each finalised GW, a starter who didn't play is auto-subbed
+  # (FPL's rules, see sim_xi()) and the armband passes to the vice-captain if
+  # the captain didn't play. Compared with the official total after hits up
+  # to the same GW. FPL's GW1 picks files already have GW1's auto-subs
+  # swapped in, so those are undone first (automatic_subs, newest first)
+  gw1_picks <- dir_ls(path(raw_dir, "picks", "gw_01"), glob = "*.json") %>%
+    map(function(file) {
+      x <- fromJSON(file)
+      p <- as_tibble(x$picks) %>% select(element, position, is_captain, is_vice_captain)
+      subs <- as_tibble(x$automatic_subs)
+      for (i in rev(seq_len(nrow(subs)))) {
+        a <- p$element == subs$element_in[i]
+        b <- p$element == subs$element_out[i]
+        p$position[c(which(a), which(b))] <- p$position[c(which(b), which(a))]
+      }
+      mutate(p, entry = as.integer(path_ext_remove(path_file(file))), .before = 1)
+    }) %>%
+    list_rbind()
+
+  gw1_weeks <- gw1_picks %>%
+    cross_join(tibble(gw = final_gws)) %>%
+    left_join(live %>% select(gw, element, minutes, points), by = c("gw", "element")) %>%
+    left_join(players %>% select(element, player, pos, club), by = "element") %>%
+    mutate(across(c(minutes, points), ~ replace_na(.x, 0))) %>%
+    arrange(entry, gw, position) %>%
+    group_by(entry, gw) %>%
+    mutate(
+      in_xi = sim_xi(pos, minutes),
+      role  = case_when(in_xi & position <= 11 ~ "start",
+                        in_xi                  ~ "sub_on",
+                        position <= 11         ~ "subbed_off",
+                        TRUE                   ~ "bench"),
+      cap_ok  = any(is_captain & in_xi & minutes > 0),
+      armband = if_else(cap_ok, is_captain,
+                        is_vice_captain & in_xi & minutes > 0),
+      mult    = if_else(in_xi, if_else(armband, 2, 1), 0)
+    ) %>%
+    ungroup()
+
+  # Per player over the season: points earned for the team (armband
+  # included), and how often he started, came on, captained or sat out
+  gw1_detail <- gw1_weeks %>%
+    group_by(entry, element, player, pos, club, position, is_captain, is_vice_captain) %>%
+    summarise(
+      points     = sum(points * mult),
+      played     = sum(in_xi),
+      sub_on     = sum(role == "sub_on"),
+      subbed_off = sum(role == "subbed_off"),
+      captained  = sum(armband),
+      .groups = "drop"
+    ) %>%
+    arrange(entry, position)
+
+  gw1_summary <- gw1_weeks %>%
+    group_by(entry) %>%
+    summarise(gw1_total = sum(points * mult)) %>%
+    left_join(league_history %>% filter(gw == max(final_gws)) %>%
+                select(entry, actual_total = total),
+              by = "entry") %>%
+    mutate(gw1_variance = gw1_total - actual_total)
+
   # Chips -----------------------------------------------------------------------
   # First set must be played before the GW19 deadline
   chips_played <- dir_ls(path(raw_dir, "history"), glob = "*.json") %>%
@@ -419,7 +508,9 @@ build_metrics <- function() {
     left_join(gw_value %>% group_by(entry) %>% slice_max(gw, n = 1) %>% ungroup() %>%
                 select(entry, squad_value, bank, total_value),
               by = "entry") %>%  # current value = latest GW
-    mutate(across(where(is.numeric) & !entry, ~ replace_na(.x, 0)))
+    mutate(across(where(is.numeric) & !entry, ~ replace_na(.x, 0))) %>%
+    # Left NA (not 0) for anyone without a GW1 team
+    left_join(gw1_summary %>% select(entry, gw1_total, gw1_variance), by = "entry")
 
   list(
     managers        = managers,
@@ -433,6 +524,7 @@ build_metrics <- function() {
     gw_pints        = add_names(gw_pints),
     gw_value        = add_names(gw_value),
     chips_played    = add_names(chips_played),
+    gw1_detail      = managers %>% right_join(gw1_detail, by = "entry"),
     league_history  = league_history,
     # For the Gameweek tab: each manager's GW score and their 15 picks.
     # pick_multiplier is FPL's own (0 = bench after auto-subs, 2 = captain,
@@ -453,7 +545,8 @@ metrics <- build_metrics()
 dir_create(out_dir)
 walk(
   c("season_summary", "gw_transfers", "transfer_detail", "gw_cards",
-    "card_detail", "gw_missed", "gw_dfyter", "gw_pints", "gw_value", "chips_played"),
+    "card_detail", "gw_missed", "gw_dfyter", "gw_pints", "gw_value", "chips_played",
+    "gw1_detail"),
   ~ write_csv(metrics[[.x]], path(out_dir, paste0(.x, ".csv")))
 )
 

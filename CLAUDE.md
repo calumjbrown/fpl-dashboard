@@ -159,7 +159,7 @@ with `?t=<now>`. `index.html` itself can still be up to 10 min old.
    empty = still to play; sorted done → live → todo like a progress bar.
    State comes from `live.matchState(team_id)` (fixtures' started/ended).
 3. **Metrics** – nav dropdown (Net transfer points, Cards, Missed points,
-   DFYTer Index, Pints, Squad value); definitions agreed below.
+   DFYTer Index, Pints, Squad value, GW1); definitions agreed below.
 4. **Chip monitor** – which chips each manager has left and when they played them.
 
 **Live updates (Cloudflare Worker)** – `worker/fpl-live.js`, deployed by the
@@ -297,6 +297,24 @@ All computed per manager per gameweek, then summed for the season.
   Squad/Bank columns); ranked highest first. Breakdown: each GW's total,
   squad / bank split and change vs the previous GW.
   Data: `gw_value`; current values in `season_summary`.
+
+**GW1** (owner's own metric, added 30 Dec 2026)
+- Each manager's season total had they kept their GW1 15, starting XI,
+  bench order and captain/vice: no transfers, **no chips** (captain always
+  ×2, even if they played a chip in GW1). Finalised GWs only (`final_gws`).
+- Each GW: FPL auto-subs (`sim_xi()` in `02_metrics.R`: 0-minute starter →
+  first bench player in order who played and keeps the formation legal,
+  GK↔GK only) and armband → vice if the captain didn't play and the vice
+  counted. FPL's GW1 picks files have GW1's auto-subs already swapped in;
+  `automatic_subs` is used to restore the original positions.
+- Validated: replaying every real team in every finalised GW (no Bench
+  Boost) with `sim_xi()` + the armband rule reproduced FPL's official score
+  in 240/240 manager-GWs (90 with auto-subs).
+- Columns: Pts (`gw1_total`) and Var = `gw1_variance` = GW1 total −
+  official total after hits at the latest final GW (positive = would have
+  been better off). Ranked by Pts. Breakdown per player (`gw1_detail`):
+  season points earned incl. armband, games counted, captain / on as sub /
+  subbed off counts, XI then bench.
 
 ## Chip rules 2026/27
 
